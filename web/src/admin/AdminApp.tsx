@@ -110,13 +110,13 @@ function Shell({ onLogout }: { onLogout: () => void }) {
           </label>
           <nav>
             <div className="nav-group">Анализ</div>
-            {NAV.map(([p, l, i], k) => <NavLink key={p} to={`/admin/${p}`} end={p === ''}><span className={`nav-i ${tint(k, NAV.length)}`}><Icon name={i} /></span>{l}</NavLink>)}
+            {NAV.map(([p, l, i], k) => <NavLink key={p} to={`/fovaepannel/${p}`} end={p === ''}><span className={`nav-i ${tint(k, NAV.length)}`}><Icon name={i} /></span>{l}</NavLink>)}
             <div className="nav-group">Управление</div>
-            {MANAGE.map(([p, l, i]) => <NavLink key={p} to={`/admin/${p}`}><span className="nav-i tint-gray"><Icon name={i} /></span>{l}</NavLink>)}
+            {MANAGE.map(([p, l, i]) => <NavLink key={p} to={`/fovaepannel/${p}`}><span className="nav-i tint-gray"><Icon name={i} /></span>{l}</NavLink>)}
           </nav>
           <div className="sidebar-foot">
             <button className="link-btn" onClick={reload}><Icon name="refresh" />Пересчитать</button>
-            <button className="link-btn" onClick={async () => { await api.post('/admin/logout'); onLogout(); nav('/admin'); }}><Icon name="logout" />Выйти</button>
+            <button className="link-btn" onClick={async () => { await api.post('/admin/logout'); onLogout(); nav('/fovaepannel'); }}><Icon name="logout" />Выйти</button>
           </div>
         </div></aside>
         <main className="admin-main">
@@ -146,7 +146,7 @@ function Shell({ onLogout }: { onLogout: () => void }) {
 
 function NeedsData({ children }: { children: React.ReactNode }) {
   const { rid, analysis } = useAdmin();
-  if (!rid) return <div className="panel"><h2>Нет профилей</h2><p>Создайте профиль получателя в разделе <NavLink to="/admin/profiles">«Профили и ссылки»</NavLink> и отправьте ссылку.</p></div>;
+  if (!rid) return <div className="panel"><h2>Нет профилей</h2><p>Создайте профиль получателя в разделе <NavLink to="/fovaepannel/profiles">«Профили и ссылки»</NavLink> и отправьте ссылку.</p></div>;
   if (!analysis) return <div className="empty">Считаем…</div>;
   return <>{children}</>;
 }

@@ -120,7 +120,7 @@ export function Portrait() {
             {p.consistency.comparisonsAgree != null && <Tile label="Сравнения" value={pct(p.consistency.comparisonsAgree)} sub={`совпали с прогнозом из ${p.consistency.comparisonsDecided}`} />}
           </div>
           <p className="interp">{p.consistency.summary}</p>
-          <p className="hint">Подробности — в разделах <Link to="/admin/attributes">«Признаки»</Link> и <Link to="/admin/patterns">«Закономерности»</Link>.</p>
+          <p className="hint">Подробности — в разделах <Link to="/fovaepannel/attributes">«Признаки»</Link> и <Link to="/fovaepannel/patterns">«Закономерности»</Link>.</p>
         </Section>
       </div>
     </>

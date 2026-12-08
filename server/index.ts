@@ -54,6 +54,6 @@ try {
   console.error(`\n⚠ ${e.message}\n`);
   process.exit(1);
 }
-serve({ fetch: app.fetch, port: PORT, hostname: process.env.HOST ?? '127.0.0.1' }, (info) => {
+serve({ fetch: app.fetch, port: PORT, hostname: process.env.HOST ?? (process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1') }, (info) => {
   console.log(`giftScale API → http://${info.address}:${info.port}`);
 });

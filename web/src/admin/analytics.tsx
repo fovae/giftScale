@@ -24,7 +24,7 @@ export function Overview() {
         <h1>{a!.recipient.name}: обзор</h1>
         <p className="hint">Всё пересчитывается из исходных ответов при каждом открытии.</p>
       </header>
-      {o.responses === 0 ? <Empty>Ответов пока нет. Отправьте ссылку из раздела <Link to="/admin/profiles">«Профили и ссылки»</Link>.</Empty> : null}
+      {o.responses === 0 ? <Empty>Ответов пока нет. Отправьте ссылку из раздела <Link to="/fovaepannel/profiles">«Профили и ссылки»</Link>.</Empty> : null}
       <div className="tiles">
         <Tile label="Просмотрено карточек" value={o.viewed} />
         <Tile label="Ответов" value={o.responses} sub={`${o.love} «очень хочу»`} />
@@ -39,12 +39,12 @@ export function Overview() {
       </div>
 
       <div className="grid-2">
-        <Section title="Сильнейшие категории" actions={<Link to="/admin/categories" className="link-quiet">все →</Link>}>
+        <Section title="Сильнейшие категории" actions={<Link to="/fovaepannel/categories" className="link-quiet">все →</Link>}>
           {topCats.length ? <table className="tbl compact"><tbody>
             {topCats.map((c) => <tr key={c.id}><td>{c.icon} {c.name}</td><td><IndexBar value={c.stat.index} n={c.stat.n} /></td><td><Conf stat={c.stat} /></td></tr>)}
           </tbody></table> : <Empty>Нет данных</Empty>}
         </Section>
-        <Section title="Что повышает симпатию" hint="Чистый эффект признака при прочих равных." actions={<Link to="/admin/portrait" className="link-quiet">портрет →</Link>}>
+        <Section title="Что повышает симпатию" hint="Чистый эффект признака при прочих равных." actions={<Link to="/fovaepannel/portrait" className="link-quiet">портрет →</Link>}>
           {topTags.length ? <table className="tbl compact"><tbody>
             {topTags.map((t) => <tr key={t.id}><td>{t.name} <span className="muted small">{DIM_RU[t.dimension]}</span></td><td><EffectBar e={t.effect} width={140} /></td><td><EffectBadge cls={t.effect.cls} /></td></tr>)}
           </tbody></table> : <Empty>Пока ни один признак не набрал достаточно наблюдений.</Empty>}

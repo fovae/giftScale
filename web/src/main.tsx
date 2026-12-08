@@ -14,7 +14,6 @@ function Home() {
         <div className="big-emoji"><Icon name="gift" /></div>
         <h1 className="brand-title gradient-text">giftScale</h1>
         <p className="muted">Откройте личную ссылку, которую вам прислали.</p>
-        <a className="link-quiet" href="/admin">Вход для владельца</a>
       </div>
     </main>
   );
@@ -28,7 +27,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/" element={<Home />} />
         <Route path="/r/:token" element={<Enter />} />
         <Route path="/discover" element={<Discover />} />
-        <Route path="/admin/*" element={<AdminApp />} />
+        <Route path="/fovaepannel/*" element={<AdminApp />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

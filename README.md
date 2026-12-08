@@ -8,11 +8,11 @@
 
 ```bash
 npm install
-npm run setup          # создать владельца (логин owner) и профиль получателя → выдаст личную ссылку
+npm run setup -- --user ЛОГИН   # создать владельца и профиль получателя → выдаст личную ссылку
 npm run dev            # интерфейс на http://localhost:5173, API на :3001
 ```
 
-- Панель владельца: http://localhost:5173/admin
+- Панель владельца: http://localhost:5173/fovaepannel
 - Получатель открывает ссылку вида `http://…/r/<секрет>`. Ссылка показывается один раз. Новую можно выпустить в разделе «Профили и ссылки».
 
 **Обновление набора карточек.** Если база создана старой версией, сервер не запустится и попросит выполнить:
@@ -29,6 +29,19 @@ npm run reseed         # резервная копия data/backup-<время>.
 npm run build
 PUBLIC_URL=https://ваш-домен HOST=0.0.0.0 npm start
 ```
+
+### Railway
+
+1. New Project → Deploy from GitHub repo → `fovae/giftScale`. Сборку и запуск задаёт `railway.json`.
+2. Добавить к сервису Volume с точкой монтирования `/data`.
+3. Переменные: `GIFTSCALE_DB=/data/giftscale.db`, `PUBLIC_URL=https://<домен сервиса>`.
+4. Settings → Networking → Generate Domain.
+5. Создать владельца и ссылку получателя из терминала:
+   ```bash
+   railway link        # выбрать проект
+   railway ssh         # шелл внутри контейнера
+   npm run setup -- --user ЛОГИН
+   ```
 
 Если `PUBLIC_URL` начинается с https, cookie ставятся с флагом `Secure`. База лежит в `data/giftscale.db`, путь можно сменить через `GIFTSCALE_DB`. На хостинге нужен постоянный диск.
 
