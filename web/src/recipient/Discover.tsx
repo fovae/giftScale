@@ -48,7 +48,7 @@ export function Discover() {
         setCanUndo(s.canUndo);
         if (s.consented) return load();
       })
-      .catch((e) => setError(e instanceof ApiError && e.status === 401 ? 'Откройте личную ссылку ещё раз.' : e.message));
+      .catch((e) => setError(e instanceof ApiError && e.status === 401 ? 'Страница пока не готова. Загляните чуть позже.' : e.message));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

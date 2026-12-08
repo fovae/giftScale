@@ -69,6 +69,11 @@ export function findRecipientByToken(token: string) {
     | { id: number; name: string } | undefined;
 }
 
+function defaultRecipient() {
+  return db().prepare('SELECT id, name FROM recipient_profiles ORDER BY id DESC LIMIT 1').get() as
+    | { id: number; name: string } | undefined;
+}
+
 export function setRecipientCookie(c: Context, token: string) {
   setCookie(c, RECIPIENT_COOKIE, token, {
     httpOnly: true, sameSite: 'Lax', secure, path: '/', expires: new Date(Date.now() + RECIPIENT_TTL_DAYS * 864e5),
@@ -77,8 +82,10 @@ export function setRecipientCookie(c: Context, token: string) {
 
 export const requireRecipient: MiddlewareHandler<RecipientVars> = async (c, next) => {
   const token = getCookie(c, RECIPIENT_COOKIE);
-  const r = token ? findRecipientByToken(token) : undefined;
-  if (!r) throw new HTTPException(401, { message: 'Откройте личную ссылку ещё раз' });
+  // A personal link (cookie) wins; otherwise the site root serves the newest recipient profile,
+  // so one plain URL is enough to share.
+  const r = (token ? findRecipientByToken(token) : undefined) ?? defaultRecipient();
+  if (!r) throw new HTTPException(401, { message: 'Профиль получателя ещё не создан' });
   c.set('recipientId', r.id);
   await next();
 };

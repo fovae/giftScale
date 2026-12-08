@@ -5,28 +5,16 @@ import './styles.css';
 import { Enter } from './recipient/Enter';
 import { Discover } from './recipient/Discover';
 import { AdminApp } from './admin/AdminApp';
-import { Ambient, Icon } from './icons';
-
-function Home() {
-  return (
-    <main className="center-screen">
-      <div className="notice-card">
-        <div className="big-emoji"><Icon name="gift" /></div>
-        <h1 className="brand-title gradient-text">giftScale</h1>
-        <p className="muted">Откройте личную ссылку, которую вам прислали.</p>
-      </div>
-    </main>
-  );
-}
+import { Ambient } from './icons';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Ambient />
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Discover />} />
         <Route path="/r/:token" element={<Enter />} />
-        <Route path="/discover" element={<Discover />} />
+        <Route path="/discover" element={<Navigate to="/" replace />} />
         <Route path="/fovaepannel/*" element={<AdminApp />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

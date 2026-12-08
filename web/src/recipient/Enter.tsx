@@ -10,7 +10,7 @@ export function Enter() {
   const [error, setError] = useState('');
   useEffect(() => {
     api.post('/r/enter', { token })
-      .then(() => nav('/discover', { replace: true }))
+      .then(() => nav('/', { replace: true }))
       .catch((e) => setError(e.message));
   }, [token, nav]);
   return (
